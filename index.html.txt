@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy 18th Birthday ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding-top: 60px;
+}
+
+img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 0 25px #00c6ff;
+}
+
+h1 {
+    font-size: 42px;
+    color: #00c6ff;
+}
+
+h2 {
+    color: #66e0ff;
+}
+
+p {
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Heart animation */
+.heart {
+    position: absolute;
+    color: rgba(0,198,255,0.7);
+    font-size: 20px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<div class="container">
+    <h1>🎉 Happy 18th Birthday 🎂</h1>
+    <h2>Aguilera Fernanda 💙</h2>
+
+    <img src="photo.jpg">
+
+    <p>
+    My dearest Aguilera,<br><br>
+
+    From the moment I met you, everything became more beautiful 💙<br><br>
+
+    You are my happiness, my peace, and my everything.<br><br>
+
+    On your 18th birthday, I just want to remind you how special you are to me.<br><br>
+
+    I love you more than words can explain 💙<br><br>
+
+    — PRVEEN RAO
+    </p>
+</div>
+
+<audio id="music" src="perfect.mp3"></audio>
+
+<script>
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+// Create floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💙";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
